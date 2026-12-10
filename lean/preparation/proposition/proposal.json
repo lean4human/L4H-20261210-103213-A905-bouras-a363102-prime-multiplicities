@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 3$, set $b_n=-2$ and define $b_k=k-\\frac{k+1}{b_{k+1}}$ for $k=n-1,n-2,\\ldots,2$ in descending order.",
+      "id": "recurrence",
+      "lean_fragment": "def bourasA363102Denominator (n : ℕ) : ℕ :=\n  (1 / ((List.range' 2 (n - 2)).foldr\n    (fun (k : ℕ) (t : ℚ) => (k : ℚ) - ((k : ℚ) + 1) / t) (-2 : ℚ)) : ℚ).den",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the positive denominator of $1/b_2$ in lowest terms.",
+      "id": "reduced-denominator",
+      "lean_fragment": "  (1 / ((List.range' 2 (n - 2)).foldr\n    (fun (k : ℕ) (t : ℚ) => (k : ℚ) - ((k : ℚ) + 1) / t) (-2 : ℚ)) : ℚ).den",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that every prime $p$ that occurs in the sequence occurs at exactly two or exactly three indices. In other words, if $a(n)=p$ for some $n\\ge 3$,",
+      "id": "occurring-prime",
+      "lean_fragment": "∀ p : ℕ, p.Prime → (∃ n : ℕ, 3 ≤ n ∧ bourasA363102Denominator n = p) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "then $\\{\\,n\\in\\mathbb{N}:n\\ge 3,\\ a(n)=p\\,\\}$ has cardinality $2$ or $3$.",
+      "id": "cardinality",
+      "lean_fragment": "{n : ℕ | 3 ≤ n ∧ bourasA363102Denominator n = p}.ncard = 2 ∨\n      {n : ℕ | 3 ≤ n ∧ bourasA363102Denominator n = p}.ncard = 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0e6c9e260be6935b795a38d90052fd57a9bfd010",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes an exact two-or-three count over all indices giving each prime denominator that occurs.",
+      "credit": "Mohammed Bouras posed Conjecture 2 in OEIS A363102. Antonio Gracia Llorente gave the written classification, and TrureTuring formalized the count for occurring primes.",
+      "motivation": "The finite continued fractions can yield the same reduced prime denominator at several indices, raising the question of its exact multiplicity.",
+      "statement": "For each integer $n\\ge 3$, set $b_n=-2$ and define $b_k=k-\\frac{k+1}{b_{k+1}}$ for $k=n-1,n-2,\\ldots,2$ in descending order. Let $a(n)$ be the positive denominator of $1/b_2$ in lowest terms.\n\nShow that every prime $p$ that occurs in the sequence occurs at exactly two or exactly three indices. In other words, if $a(n)=p$ for some $n\\ge 3$, then $\\{\\,n\\in\\mathbb{N}:n\\ge 3,\\ a(n)=p\\,\\}$ has cardinality $2$ or $3$.",
+      "title": "Bouras’s OEIS A363102 Conjecture 2 on prime multiplicities"
+    },
+    "zh": {
+      "contribution": "对每个实际出现的素数，命题将取得该值的全部下标组成一个集合，并断言其基数恰为二或三。",
+      "credit": "Mohammed Bouras 在 OEIS A363102 提出猜想 2。Antonio Gracia Llorente 给出书面分类，TrureTuring 形式化了已出现素数的次数命题。",
+      "motivation": "这些有限连分数可在多个下标产生相同的素数分母，题目要求确定每个已出现素数的总出现次数。",
+      "statement": "对每个整数 $n\\ge 3$，令 $b_n=-2$，再按 $k=n-1,n-2,\\ldots,2$ 的顺序定义 $b_k=k-\\frac{k+1}{b_{k+1}}$。令 $a(n)$ 为 $1/b_2$ 化为最简分数后的正分母。\n\n证明数列中出现的每个素数 $p$ 都恰好出现两次或三次。也就是说，若某个 $n\\ge 3$ 满足 $a(n)=p$，则集合 $\\{\\,n\\in\\mathbb{N}:n\\ge 3,\\ a(n)=p\\,\\}$ 的基数为 $2$ 或 $3$。",
+      "title": "Bouras 的 OEIS A363102 猜想 2：素数的出现次数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-103213-A905-bouras-a363102-prime-multiplicities",
+  "review_scope": {
+    "boundary_cases": "At n=3 the one-step fold gives a(3)=7. The occurrence and counting clauses exclude smaller indices. An absent prime has no witness.",
+    "correspondence": {
+      "conclusion": "For each qualifying p, the set of all indices n≥3 where a(n)=p has natural cardinality exactly two or exactly three.",
+      "correspondence": "Both decoded languages express the same terminal value, recurrence, reciprocal, reduced denominator, occurrence premise, index bound, and disjunction as the frozen Lean statement.",
+      "definitions": "The right fold applies the rational recurrence from n−1 down to 2. Taking the reciprocal and applying Rat.den gives the positive reduced denominator.",
+      "hypotheses": "Lean assumes p prime and the existence of an index n≥3 with denominator p, following preregistration #18627.",
+      "reviewer": "site-review-DQ9fBeQWBTueLC2R0Qavz6B28s5THKErgk4b6QxDcvY",
+      "scope": "The target records Conjecture 2 for occurring primes. Conjecture 1, the two comparative subsequences and infinitude of threefold occurrence have separate source coordinates.",
+      "source_statement": "OEIS A363102 COMMENTS, Conjecture 2, gives the count. The heading specifies the reciprocal continued fraction with terminal value −2, and OFFSET starts at 3."
+    },
+    "dependencies": "The target uses Mathlib for rational arithmetic and normalization, natural primality, and Set.ncard.",
+    "domains": "The source’s integer inputs n≥3 coincide with the Lean natural inputs satisfying 3 ≤ n. Recurrence values are rational and p and a(n) are natural.",
+    "nonvacuity": "The first rational fraction is 2/7, giving p=7 as an actual prime witness. The displayed OEIS data agree.",
+    "preparer": "site-publication-0e6c9e260be6935b795a38d90052fd57a9bfd010",
+    "reviewer": "site-review-DQ9fBeQWBTueLC2R0Qavz6B28s5THKErgk4b6QxDcvY",
+    "source_sha256": "96737dd46717df3ccccbd4aec40e5c0022c02184e4bb82a7c92ba3b2ac21ac59",
+    "target_digest": "11974c89d30eb956e342de5980f11782e5d37b8cdae7f4c9811744768adb10e6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammed Bouras"
+    ],
+    "locator": "OEIS A363102, COMMENTS, Conjecture 2, beginning “All prime numbers appear either twice”. The sequence heading gives the terminal value, and OFFSET begins at 3.",
+    "path": "README.md",
+    "prior_credit": "Mohammed Bouras posed Conjecture 2 in OEIS A363102. Antonio Gracia Llorente’s Factorial Cancellation in Polynomial Continued Fractions, Theorem 5.12 in the version deposited on 20 October 2026, gives the full prime occurrence classification and implies the stated count for every prime value taken by the sequence. TrureTuring formalized the two-or-three count for occurring primes in BourasA363102.result.",
+    "revision": "0e6c9e260be6935b795a38d90052fd57a9bfd010",
+    "sha256": "96737dd46717df3ccccbd4aec40e5c0022c02184e4bb82a7c92ba3b2ac21ac59"
+  },
+  "source_digest": "96737dd46717df3ccccbd4aec40e5c0022c02184e4bb82a7c92ba3b2ac21ac59",
+  "sources": {
+    "README.md": {
+      "sha256": "96737dd46717df3ccccbd4aec40e5c0022c02184e4bb82a7c92ba3b2ac21ac59"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef bourasA363102Denominator (n : ℕ) : ℕ :=\n  (1 / ((List.range' 2 (n - 2)).foldr\n    (fun (k : ℕ) (t : ℚ) => (k : ℚ) - ((k : ℚ) + 1) / t) (-2 : ℚ)) : ℚ).den\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → (∃ n : ℕ, 3 ≤ n ∧ bourasA363102Denominator n = p) →\n    {n : ℕ | 3 ≤ n ∧ bourasA363102Denominator n = p}.ncard = 2 ∨\n      {n : ℕ | 3 ≤ n ∧ bourasA363102Denominator n = p}.ncard = 3\n",
+    "state": "preparing",
+    "target_digest": "11974c89d30eb956e342de5980f11782e5d37b8cdae7f4c9811744768adb10e6"
+  },
+  "target_id": "proposition"
+}
