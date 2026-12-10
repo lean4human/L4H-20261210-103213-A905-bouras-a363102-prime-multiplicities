@@ -24,6 +24,30 @@
           "value": "该计数刻画了每个素数值作为这些有限连分数的最简分母重复出现的次数。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=3 the one-step fold gives a(3)=7. The occurrence and counting clauses exclude smaller indices. An absent prime has no witness.",
+        "correspondence": {
+          "conclusion": "For each qualifying p, the set of all indices n≥3 where a(n)=p has natural cardinality exactly two or exactly three.",
+          "correspondence": "Both decoded languages express the same terminal value, recurrence, reciprocal, reduced denominator, occurrence premise, index bound, and disjunction as the frozen Lean statement.",
+          "definitions": "The right fold applies the rational recurrence from n−1 down to 2. Taking the reciprocal and applying Rat.den gives the positive reduced denominator.",
+          "hypotheses": "Lean assumes p prime and the existence of an index n≥3 with denominator p, following preregistration #18627.",
+          "reviewer": "site-review-DQ9fBeQWBTueLC2R0Qavz6B28s5THKErgk4b6QxDcvY",
+          "scope": "The target records Conjecture 2 for occurring primes. Conjecture 1, the two comparative subsequences and infinitude of threefold occurrence have separate source coordinates.",
+          "source_statement": "OEIS A363102 COMMENTS, Conjecture 2, gives the count. The heading specifies the reciprocal continued fraction with terminal value −2, and OFFSET starts at 3."
+        },
+        "dependencies": "The target uses Mathlib for rational arithmetic and normalization, natural primality, and Set.ncard.",
+        "domains": "The source’s integer inputs n≥3 coincide with the Lean natural inputs satisfying 3 ≤ n. Recurrence values are rational and p and a(n) are natural.",
+        "evidence": {
+          "audit_sha256": "06e6d4abe4b27259654abf4dbb7ba4a57e85fd5989498823eb3461956cbc67fa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b64a531ceaaef52ec07bf747eaafbfae1f192830944847eb7d1b2e45b6d6f19f"
+        },
+        "nonvacuity": "The first rational fraction is 2/7, giving p=7 as an actual prime witness. The displayed OEIS data agree.",
+        "preparer": "site-publication-0e6c9e260be6935b795a38d90052fd57a9bfd010",
+        "reviewer": "site-review-DQ9fBeQWBTueLC2R0Qavz6B28s5THKErgk4b6QxDcvY",
+        "source_sha256": "96737dd46717df3ccccbd4aec40e5c0022c02184e4bb82a7c92ba3b2ac21ac59",
+        "target_digest": "11974c89d30eb956e342de5980f11782e5d37b8cdae7f4c9811744768adb10e6"
+      },
       "source": {
         "authors": [
           "Mohammed Bouras"
@@ -34,7 +58,7 @@
         "revision": "0e6c9e260be6935b795a38d90052fd57a9bfd010",
         "sha256": "96737dd46717df3ccccbd4aec40e5c0022c02184e4bb82a7c92ba3b2ac21ac59"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "11974c89d30eb956e342de5980f11782e5d37b8cdae7f4c9811744768adb10e6"
     }
   }
