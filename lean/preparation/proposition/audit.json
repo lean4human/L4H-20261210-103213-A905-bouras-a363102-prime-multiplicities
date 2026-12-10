@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=3 the index list contains only 2 and the step gives b₂=2−3/(−2)=7/2.",
+      "clause": "recurrence",
+      "conclusion": "The fold evaluates b₂. The outer reciprocal recovers the full continued fraction of the OEIS heading.",
+      "definitions": "List.range' 2 (n - 2) lists 2 through n−1. The right fold starts by applying the step at n−1 with seed −2 and ends at k=2.",
+      "dependencies": "The first computed b_(n−1) exceeds n−1. At k≥2, b_(k+1)>k−1/k gives b_k>k−1−1/(k−1). This holds down to b₂>0, so every division has a nonzero divisor.",
+      "hypotheses": "The condition n≥3 gives exactly n−2 steps. Both the occurrence premise and the counted set enforce this condition.",
+      "nonvacuity": "The first OEIS term exercises a nonempty fold. Its rational value is 2/7 and its reduced denominator is 7.",
+      "quantifiers": "Every integer n at least three supplies a finite sequence of recurrence steps indexed by k from n−1 down to 2.",
+      "scope_and_credit": "Mohammed Bouras’s A363102 heading gives the continued fraction with tail −2. Other terminal values define separate sequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=3 the fraction is 2/7 and a(3)=7. Indices below 3 never enter the occurrence premise or the counted set.",
+      "clause": "reduced-denominator",
+      "conclusion": "The function computes the sequence value a(n) by taking the reduced denominator of the entire reciprocal.",
+      "definitions": "Rat.den extracts the positive denominator of the normalized reciprocal of the rational fold.",
+      "dependencies": "The denominator uses Mathlib rational division and normalization. Positivity of b₂ ensures the reciprocal is defined.",
+      "hypotheses": "The condition n≥3 keeps all occurrences within the source domain. Rational normalization supplies the lowest-terms convention.",
+      "nonvacuity": "The first term in the archive has value 7, agreeing with the denominator of the single-step reciprocal.",
+      "quantifiers": "For each in-range n the definition computes a unique rational reciprocal and yields one natural denominator.",
+      "scope_and_credit": "The sequence definition agrees with the A363102 heading and the c=2 specialization at the registered locator for Gracia Llorente’s equations (1) and (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nat.Prime excludes 0 and 1. An absent prime has a false occurrence premise, and an index below 3 cannot serve as the witness.",
+      "clause": "occurring-prime",
+      "conclusion": "Every p satisfying these two premises is subject to a count of its full set of occurrences.",
+      "definitions": "The same n must satisfy 3 ≤ n and bourasA363102Denominator n = p for the existential premise.",
+      "dependencies": "The premise uses natural primality and equality with the positive reduced denominator defined by the same rational fraction.",
+      "hypotheses": "The frozen wording “that occurs” follows preregistration #18627 and restricts the claim to primes taken by the sequence.",
+      "nonvacuity": "The archive supplies the witness a(3)=7 for the prime 7, so the occurrence premise is attained.",
+      "quantifiers": "The outer forall ranges over natural p, followed by a primality premise and an existential witness among indices n≥3.",
+      "scope_and_credit": "Bouras posed the multiplicity conjecture in OEIS COMMENTS. Preregistration #18627 and the fixed Lean statement specify the occurring-prime scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An occurrence at n=3 counts. Cardinalities zero, one, four or larger fail both equalities. An infinite set has ncard zero.",
+      "clause": "cardinality",
+      "conclusion": "The Lean disjunction states that the full set has exactly two elements or exactly three elements.",
+      "definitions": "Both branches use Set.ncard of the same set. Either positive cardinality equality entails that the set is finite.",
+      "dependencies": "Mathlib supplies Set.ncard. The fixed upstream proof exhibits the two or three elements as a finite pair or triple of distinct indices.",
+      "hypotheses": "The index bound and denominator equality used in the existence premise are also the two membership conditions.",
+      "nonvacuity": "The archived terms show p=7 at n=3, n=4 and n=10, giving actual instances of distinct indices contributing to the count.",
+      "quantifiers": "The set ranges over every qualifying natural index independently of the particular witness chosen in the premise.",
+      "scope_and_credit": "Gracia Llorente’s Theorem 5.12 gives a full classification. TrureTuring’s BourasA363102.result formalizes the two-or-three count for the frozen scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b64a531ceaaef52ec07bf747eaafbfae1f192830944847eb7d1b2e45b6d6f19f",
+  "repository": "lean4human/L4H-20261210-103213-A905-bouras-a363102-prime-multiplicities",
+  "reviewer_operation": "site-review-DQ9fBeQWBTueLC2R0Qavz6B28s5THKErgk4b6QxDcvY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS heading and OFFSET fix the fraction, terminal value and index domain. Preregistration #18627 specifies the occurring-prime scope for Conjecture 2. The four mapped clauses cover the recurrence, positive reduced denominator, prime occurrence premises and exact cardinality of all matching indices. The parenthetical comparison cites other sequences, and the other A363102 conjectures have separate locators.",
+  "source_digest": "96737dd46717df3ccccbd4aec40e5c0022c02184e4bb82a7c92ba3b2ac21ac59",
+  "target_id": "proposition"
+}
